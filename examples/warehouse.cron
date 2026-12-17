@@ -1,0 +1,14 @@
+# Made-up jobs for a made-up warehouse.
+SHELL=/bin/sh
+MAILTO=data-team
+
+*/15 * * * *    ingest --source orders           # ingest orders
+0 * * * *       ingest --source web_events       # ingest web events
+0 2 * * *       load --table stg_orders          # load staging
+0 2 * * *       backup --db warehouse            # back up the warehouse
+0 2 * * 1-5     refresh --model sales            # refresh sales model
+@daily          rotate-logs                      # rotate logs
+0 6,12,18 * * * check --suite row_counts         # row count checks
+0 6 * * 1-5     report --name morning            # morning report
+0 2 * * SUN     rebuild --index all              # rebuild indexes
+30 3 1 * *      archive --older-than 400d        # monthly archive
