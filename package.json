@@ -1,0 +1,31 @@
+{
+  "name": "cron-calendar",
+  "version": "0.1.0",
+  "description": "Reads a crontab, says each schedule in plain English, and finds the hours where jobs pile up.",
+  "author": "Spencer Lore",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/cron-calendar.d.ts",
+      "default": "./dist/cron-calendar.js"
+    }
+  },
+  "bin": {
+    "cron-calendar": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
