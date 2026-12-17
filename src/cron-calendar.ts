@@ -299,9 +299,14 @@ function minuteField(m: number[]): string {
   return every === 1 ? `${m[0]}-${last}` : `${m[0]}-${last + every > 59 ? 59 : last}/${every}`;
 }
 
-// The crontab with the moves made and everything else left as it was.
+// The crontab with the moves made and everything else left as it was. The command stays in
+// the same column where there is room.
 export function applyMoves(text: string, jobs: Job[], moves: Move[]): string {
   const lines = text.split('\n');
-  for (const { job, line, when } of moves) lines[line - 1] = lines[line - 1].replace(jobs[job].when, () => when);
+  for (const { job, line, when } of moves) {
+    const old = jobs[job].when, at = lines[line - 1].indexOf(old), rest = lines[line - 1].slice(at + old.length);
+    const gap = rest.length - rest.trimStart().length, wide = old.length + gap;
+    lines[line - 1] = lines[line - 1].slice(0, at) + when + (rest.trim() ? ' '.repeat(Math.max(1, wide - when.length)) + rest.trimStart() : rest);
+  }
   return lines.join('\n');
 }

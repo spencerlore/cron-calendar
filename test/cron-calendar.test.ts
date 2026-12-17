@@ -168,7 +168,7 @@ test('spreading jobs out', () => {
   const jobs = parseCrontab(text), moves = suggest(jobs, week(jobs, MONDAY, 'Europe/London'));
   assert.deepEqual(moves.map(m => [m.line, m.by, m.when]), [[3, 1, '1 * * * *'], [4, 2, '2 0 * * *'], [5, 3, '3 0 * * 0'], [7, -1, '58 23 * * *']]);
   const after = applyMoves(text, jobs, moves);
-  assert.equal(after, '# keep me\n*/15 * * * *  a\n1 * * * *\tb # hourly\n2 0 * * *        c\n3 0 * * 0     d\n59 23 * * *   e\n58 23 * * *   f\n');
+  assert.equal(after, '# keep me\n*/15 * * * *  a\n1 * * * * b # hourly\n2 0 * * *     c\n3 0 * * 0     d\n59 23 * * *   e\n58 23 * * *   f\n');
   assert.deepEqual([peak(text), peak(after)], [4, 1]);
   assert.deepEqual(suggest(parseCrontab(after), week(parseCrontab(after), MONDAY, 'Europe/London')), []);
 });
