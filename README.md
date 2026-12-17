@@ -3,9 +3,9 @@
 Reads a crontab, says each schedule in plain English, works out when each job runs, and finds
 the minutes where jobs pile up. The library is one TypeScript file with no dependencies.
 
-Most jobs get set to the top of the hour because it is the easy thing to type. Then five of
-them start at 02:00 together and everybody wonders why the night is slow. This shows you that, and
-suggests a minute for each one that keeps them apart.
+The top of the hour is the easy thing to type, so it is easy to end up with five jobs that all
+start at 02:00. This shows you where that happens, and suggests a minute for each one that keeps
+them apart.
 
 It only reads text. It does not run jobs, and it does not touch the crontab on your machine.
 
